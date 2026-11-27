@@ -1,0 +1,66 @@
+.add-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin-top: 6px;
+  padding: 12px 4px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  text-align: left;
+  transition: color 0.15s;
+}
+.add-btn .plus {
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--accent);
+  transition: background 0.2s, color 0.2s, transform 0.2s var(--ease);
+}
+.add-btn:hover {
+  color: var(--text);
+}
+.add-btn:hover .plus {
+  background: var(--accent);
+  color: var(--accent-ink);
+  transform: rotate(90deg);
+}
+
+.composer {
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid #3d3d3d;
+  border-radius: 12px;
+  background: var(--surface);
+  animation: composer-in 0.25s var(--ease);
+}
+.composer .title-input {
+  width: 100%;
+  padding: 4px 2px;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  font-size: 1.05rem;
+}
+.composer-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 14px;
+}
+.composer-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+@keyframes composer-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.99);
+  }
+}
