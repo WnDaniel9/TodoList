@@ -1,0 +1,48 @@
+.bg {
+  --orb: 0.5;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+:root[data-theme="light"] .bg {
+  --orb: 0.32;
+}
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(var(--accent-rgb), var(--orb)) 0%,
+    rgba(var(--accent-rgb), calc(var(--orb) * 0.3)) 42%,
+    transparent 70%
+  );
+  filter: blur(18px);
+  animation: orb-pulse 7s ease-in-out infinite, orb-drift 30s ease-in-out infinite alternate;
+}
+.orb-a { top: -200px; left: 14%; width: 620px; height: 620px; }
+.orb-b { right: -120px; bottom: -240px; width: 760px; height: 760px; animation-duration: 9s, 36s; animation-delay: -3s, -10s; }
+.orb-c { top: 34%; left: -220px; width: 520px; height: 520px; animation-duration: 8s, 40s; animation-delay: -5s, -18s; }
+.orb-d { top: -120px; right: 8%; width: 420px; height: 420px; animation-duration: 11s, 34s; animation-delay: -7s, -4s; }
+
+@keyframes orb-pulse {
+  0%, 100% {
+    scale: 0.9;
+    opacity: 0.55;
+  }
+  50% {
+    scale: 1.12;
+    opacity: 1;
+  }
+}
+@keyframes orb-drift {
+  to {
+    transform: translate(70px, 50px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .orb {
+    animation: none;
+  }
+}

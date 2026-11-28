@@ -1,6 +1,5 @@
-const pad = (n) => String(n).padStart(2, "0");
-const toISO = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-
+export const pad = (n) => String(n).padStart(2, "0");
+export const toISO = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 export const todayISO = () => toISO(new Date());
 
 export const addDays = (iso, n) => {
@@ -9,7 +8,7 @@ export const addDays = (iso, n) => {
   return toISO(d);
 };
 
-// Rótulo curto para a lista: Hoje, Amanhã ou "27 de nov."
+// Rótulo curto: Hoje, Amanhã ou "27 de nov."
 export const formatShort = (iso) => {
   const t = todayISO();
   if (iso === t) return "Hoje";
@@ -17,7 +16,7 @@ export const formatShort = (iso) => {
   return new Date(iso + "T00:00").toLocaleDateString("pt-BR", { day: "numeric", month: "short" });
 };
 
-// Rótulo de seção da agenda
+// Rótulo de seção (agenda e calendário)
 export const formatDay = (iso) => {
   const long = new Date(iso + "T00:00").toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" });
   const t = todayISO();

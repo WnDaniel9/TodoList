@@ -1,0 +1,61 @@
+.cal {
+  margin-bottom: 16px;
+  padding: 16px 18px 18px;
+  border-radius: 18px;
+}
+.cal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+.cal-dow {
+  padding: 4px 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+.cal-day {
+  aspect-ratio: 1.15;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: none;
+  transition: background 0.15s, border-color 0.15s, transform 0.15s;
+}
+.cal-day:hover {
+  background: var(--hover);
+  transform: translateY(-1px);
+}
+.cal-day.today {
+  color: var(--accent);
+  font-weight: 700;
+}
+.cal-day.sel {
+  border-color: var(--accent);
+  background: rgba(var(--accent-rgb), 0.12);
+}
+.cal-dots {
+  display: flex;
+  gap: 3px;
+  height: 5px;
+}
+.cal-dots i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+}
+.cal-empty {
+  margin: 14px 0 12px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}

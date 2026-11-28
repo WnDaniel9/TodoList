@@ -2,7 +2,9 @@
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 8px;
+  margin-bottom: 14px;
+  padding: 8px;
+  border-radius: 16px;
 }
 .search {
   position: relative;

@@ -11,7 +11,7 @@ const Projects = ({ todos, onOpen }) => (
       return (
         <Tilt
           key={c}
-          className="project"
+          className="project glass spot"
           role="button"
           tabIndex={0}
           onClick={() => onOpen(c)}
@@ -21,9 +21,7 @@ const Projects = ({ todos, onOpen }) => (
             <i className="dot" style={{ background: CATEGORY_COLORS[c] }} />
             {c}
           </div>
-          <p className="project-meta">
-            {items.length === 0 ? "Sem tarefas" : `${done} de ${items.length} concluídas`}
-          </p>
+          <p className="project-meta">{items.length === 0 ? "Sem tarefas" : `${done} de ${items.length} concluídas`}</p>
           <div className="bar">
             <i style={{ width: `${pct}%` }} />
           </div>

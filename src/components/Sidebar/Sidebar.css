@@ -1,61 +1,155 @@
 .sidebar {
-  position: sticky;
-  top: 0;
-  height: 100vh;
+  position: fixed;
+  top: 12px;
+  bottom: 12px;
+  left: 12px;
+  z-index: 20;
+  width: 68px;
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  padding: 20px 12px;
-  background: var(--side);
-  border-right: 1px solid var(--line);
+  gap: 14px;
+  padding: 12px;
+  border-radius: 22px;
+  overflow: hidden;
+  transition:
+    width 0.32s var(--ease) 0.04s,
+    box-shadow 0.3s;
 }
+.sidebar:hover,
+.sidebar:focus-within,
+.sidebar.pinned {
+  width: 248px;
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.45),
+    var(--glass-shadow);
+}
+
+.label {
+  opacity: 0;
+  transform: translateX(-8px);
+  white-space: nowrap;
+  transition:
+    opacity 0.2s,
+    transform 0.3s var(--ease);
+}
+.sidebar:hover .label,
+.sidebar:focus-within .label,
+.sidebar.pinned .label {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.08s;
+}
+
 .brand {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 0 10px;
+  gap: 12px;
+  height: 44px;
+  padding-left: 1px;
+}
+.logo {
+  flex: none;
+  filter: drop-shadow(0 0 10px rgba(var(--accent-rgb), 0.55));
+  transition: transform 0.4s var(--ease);
+}
+.brand:hover .logo {
+  transform: color var(--accent);
+  cursor: pointer;
+}
+.brand-name {
+  font-size: 1.05rem;
   font-weight: 700;
   letter-spacing: -0.01em;
 }
-.brand-mark {
-  width: 22px;
-  height: 22px;
-  display: grid;
-  place-items: center;
-  border-radius: 6px;
-  background: var(--accent);
-  color: var(--accent-ink);
-}
-.sidebar nav {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-.nav-item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  width: 100%;
-  padding: 8px 10px;
+.pin {
+  margin-left: auto;
+  padding: 6px;
   border: 0;
   border-radius: 8px;
   background: none;
+  color: var(--muted);
+}
+.pin:hover {
+  background: var(--hover);
+}
+.pin.on {
+  color: var(--accent);
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.sidebar-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.share-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nav-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
   color: var(--text);
   text-align: left;
-  transition: background 0.15s, color 0.15s;
+  overflow: hidden;
+  transition:
+    background 0.18s,
+    color 0.18s;
 }
 .nav-item .icon {
+  flex: none;
   color: var(--muted);
-  transition: color 0.15s;
+  transition:
+    color 0.18s,
+    transform 0.25s var(--ease);
 }
 .nav-item:hover {
   background: var(--hover);
 }
+.nav-item:hover .icon {
+  color: var(--text);
+  transform: scale(1.1);
+}
 .nav-item.on {
-  background: rgba(53, 224, 122, 0.12);
+  background: rgba(var(--accent-rgb), 0.14);
   color: var(--accent);
 }
 .nav-item.on .icon {
+  color: var(--accent);
+  filter: drop-shadow(0 0 6px rgba(var(--accent-rgb), 0.7));
+}
+.nav-item.on::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 12px;
+  bottom: 12px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+}
+.nav-item.copied {
+  color: var(--accent);
+}
+.nav-item.copied .icon {
   color: var(--accent);
 }
 .nav-count {
@@ -63,36 +157,49 @@
   color: var(--muted);
   font-size: 0.8rem;
 }
-.sidebar-foot {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  margin-top: auto;
+.palette-btn kbd {
+  margin-left: auto;
+}
+.share-error {
+  padding: 0 12px;
+  color: var(--danger);
 }
 
 @media (max-width: 800px) {
-  .sidebar {
-    position: static;
-    height: auto;
-    gap: 12px;
-    padding: 14px 12px;
-    border-right: 0;
-    border-bottom: 1px solid var(--line);
-  }
-  .sidebar nav {
-    flex-direction: row;
-    overflow-x: auto;
-  }
-  .sidebar nav .nav-item {
+  .sidebar,
+  .sidebar:hover,
+  .sidebar:focus-within,
+  .sidebar.pinned {
+    inset: auto 10px 10px 10px;
     width: auto;
-    white-space: nowrap;
+    height: 64px;
+    flex-direction: row;
+    align-items: center;
+    gap: 4px;
+    padding: 8px;
+    border-radius: 20px;
+    box-shadow: var(--glass-shadow);
   }
+  .brand,
+  .palette-btn,
+  .share-group,
+  .label {
+    display: none;
+  }
+  .sidebar nav,
   .sidebar-foot {
     flex-direction: row;
-    flex-wrap: wrap;
-    margin-top: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
   }
-  .sidebar-foot .nav-item {
-    width: auto;
+  .sidebar nav {
+    flex: 1;
+    justify-content: space-around;
+  }
+  .nav-item {
+    width: 46px;
+    justify-content: center;
+    padding: 0;
   }
 }

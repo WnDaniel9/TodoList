@@ -1,0 +1,67 @@
+.focus {
+  position: relative;
+  width: min(380px, calc(100vw - 32px));
+  padding: 28px 24px 24px;
+  border-radius: 26px;
+  text-align: center;
+  animation: modal-in 0.35s var(--ease);
+}
+.focus-x {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+}
+.focus-task {
+  margin: 16px 0 4px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.ring {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  margin: 12px auto;
+}
+.ring svg {
+  width: 100%;
+  height: 100%;
+}
+.ring-bg {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 8;
+}
+.ring-fg {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 8;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 8px rgba(var(--accent-rgb), 0.6));
+  transition: stroke-dashoffset 0.3s linear;
+}
+.ring-time {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 2.6rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+.focus-done {
+  margin: 0 0 12px;
+  color: var(--accent);
+  font-size: 0.9rem;
+}
+.focus-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.focus-actions .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}

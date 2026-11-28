@@ -1,5 +1,7 @@
 .day {
-  margin-bottom: 28px;
+  margin-bottom: 16px;
+  padding: 16px 18px 6px;
+  border-radius: 18px;
 }
 .day h2 {
   display: flex;
