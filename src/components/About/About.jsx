@@ -48,7 +48,7 @@ const About = () => (
     </section>
 
     <section className="about-card glass spot">
-      <h2>Criador</h2>
+      <h2>Criador:</h2>
       <p className="about-name">Winicius Daniel</p>
       <div className="links">
         <a className="link-card" href={LINKS.portfolio} target="_blank" rel="noopener noreferrer">

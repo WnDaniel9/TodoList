@@ -34,7 +34,7 @@ const TITLES = {
   stats: "Estatísticas",
   trash: "Lixeira",
   settings: "Ajustes",
-  about: "Quem fez este projeto",
+  about: "Quem fez este projeto?",
 };
 const TAB_KEYS = { 1: "tasks", 2: "agenda", 3: "projects", 4: "stats" };
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
