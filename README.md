@@ -131,7 +131,7 @@ Pré-requisito: [Node.js](https://nodejs.org/) 18 ou superior.
 
 ```bash
 # clonar o repositório
-git clone https://github.com/SEU-USUARIO/TodoList.git
+git clone https://github.com/WnDaniel9/TodoList.git
 cd TodoList
 
 # instalar as dependências
