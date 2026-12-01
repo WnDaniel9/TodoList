@@ -12,7 +12,7 @@
 ![CSS3](https://img.shields.io/badge/CSS3-1a1a1a?style=for-the-badge&logo=css3&logoColor=1572B6)
 ![Licença MIT](https://img.shields.io/badge/licença-MIT-35e07a?style=for-the-badge)
 
-[Ver demo](https://WnDaniel9.github.io/TodoList/) · [Portfólio](https://danielwnsite.vercel.app/) · [Reportar um problema](https://github.com/WnDaniel9/TodoList/issues)
+[Ver demo](https://todo-list-wnd.vercel.app/) · [Portfólio](https://danielwnsite.vercel.app/) · [Reportar um problema](https://github.com/WnDaniel9/TodoList/issues)
 
 <img src="docs/01-caixa-de-entrada.png" alt="Caixa de entrada do to-do list" width="900" />
 
