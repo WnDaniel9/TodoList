@@ -208,7 +208,7 @@ Nada sai do seu navegador. As tarefas, a lixeira e as preferências ficam no `lo
 **Winicius Daniel**
 
 - Portfólio: [danielwnsite.vercel.app](https://danielwnsite.vercel.app/)
-- GitHub: [@SEU-USUARIO](https://github.com/SEU-USUARIO)
+- GitHub: [@SEU-USUARIO](https://github.com/WnDaniel9)
 
 Se o projeto foi útil ou interessante para você, deixe uma estrela no repositório.
 
